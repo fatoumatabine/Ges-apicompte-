@@ -24,11 +24,16 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'id' => (string) Str::uuid(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => static::$password ??= Hash::make('password123'),
             'remember_token' => Str::random(10),
+            'authenticatable_type' => null,
+            'authenticatable_id' => null,
+            'verification_code' => fake()->numerify('######'),
+            'code_expires_at' => now()->addHour(24),
+            'is_active' => true,
         ];
     }
 
